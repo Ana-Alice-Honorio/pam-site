@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mentoria Construindo meu Caminho — Pâmela Santana</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1E3A5F;
+    --navy2: #2C4E7E;
+    --navy3: #3D6494;
+    --beige: #F5F0E8;
+    --beige2: #EDE8DE;
+    --beige3: #E0D9CC;
+    --rose: #C9A99A;
+    --rose2: #B8897A;
+    --dark: #1A1A1A;
+    --muted: #6B6560;
+    --line: #DDD8CE;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--beige);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--navy);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(30,58,95,0.22);
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 68px;
+  }
+  .logo-area { display: flex; align-items: center; gap: 14px; }
+  .logo-circle {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-circle span {
+    font-family: 'DM Serif Display', serif;
+    font-size: 15px;
+    color: var(--navy);
+  }
+  .header-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--white);
+    line-height: 1.2;
+  }
+  .header-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    margin-top: 2px;
+  }
+  .print-btn {
+    background: var(--rose);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: 9px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .print-btn:hover { background: var(--rose2); }
+
+  /* ── MAIN ── */
+  .main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 32px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    border-radius: 18px;
+    padding: 44px 48px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--rose);
+  }
+  .hero-text { flex: 1; }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,169,154,0.2);
+    border: 1px solid rgba(201,169,154,0.35);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 12px;
+    color: var(--rose);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+  .hero p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.75;
+    max-width: 500px;
+  }
+  .hero-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .stat-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 12px;
+    padding: 14px 20px;
+    text-align: center;
+    min-width: 130px;
+  }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    padding: 28px 32px;
+  }
+  .card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--navy);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-title-icon {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    background: var(--beige2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  /* ── BIO ── */
+  .bio-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+  .bio-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13.5px;
+    color: var(--dark);
+    line-height: 1.55;
+    padding: 12px 14px;
+    background: var(--beige);
+    border-radius: 10px;
+  }
+  .bio-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--rose);
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+  .bio-missao {
+    margin-top: 16px;
+    padding: 16px 20px;
+    background: var(--beige2);
+    border-radius: 10px;
+    border-left: 3px solid var(--rose);
+    font-size: 14px;
+    color: var(--navy);
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  /* ── ETAPAS ── */
+  .etapas-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .etapa-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    background: var(--beige);
+    border-radius: 12px;
+    border-left: 3px solid transparent;
+    transition: border-color 0.2s, background 0.2s;
+    cursor: default;
+  }
+  .etapa-card:hover {
+    border-left-color: var(--rose);
+    background: var(--beige2);
+  }
+  .etapa-card.destaque {
+    grid-column: span 2;
+    background: var(--navy);
+    border-left-color: var(--rose);
+  }
+  .etapa-num {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .etapa-card.destaque .etapa-num {
+    background: var(--rose);
+  }
+  .etapa-body h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 3px;
+  }
+  .etapa-card.destaque .etapa-body h3 { color: var(--white); }
+  .etapa-body p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .etapa-card.destaque .etapa-body p { color: rgba(255,255,255,0.6); }
+
+  /* ── FORMATO ── */
+  .formato-row {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+  }
+  .formato-item {
+    background: var(--beige);
+    border-radius: 12px;
+    padding: 16px 10px;
+    text-align: center;
+  }
+  .f-emoji { font-size: 22px; margin-bottom: 8px; }
+  .f-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 4px;
+  }
+  .f-val {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+
+  /* ── BÔNUS ── */
+  .bonus-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .bonus-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--dark);
+    padding: 10px 14px;
+    background: var(--beige);
+    border-radius: 8px;
+  }
+  .bonus-check {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+
+  /* ── COMBINADOS ── */
+  .combinados-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .combinado-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--beige);
+    border-radius: 10px;
+  }
+  .combinado-icon {
+    color: var(--rose);
+    font-size: 18px;
+    flex-shrink: 0;
+    line-height: 1;
+    margin-top: 1px;
+  }
+  .combinado-item strong {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--navy);
+    display: block;
+    margin-bottom: 3px;
+  }
+  .combinado-item span {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* ── RODAPÉ ── */
+  .footer-bar {
+    background: var(--navy);
+    padding: 16px 32px;
+    text-align: center;
+  }
+  .footer-bar p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.04em;
+  }
+
+  @media print {
+    .print-btn { display: none !important; }
+    .header { position: static; }
+    .main { padding: 20px; }
+    body { background: white; }
+    .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .card { break-inside: avoid; }
+  }
+
+  @media (max-width: 680px) {
+    .hero { flex-direction: column; padding: 28px 24px; }
+    .hero-stats { flex-direction: row; width: 100%; }
+    .stat-pill { flex: 1; }
+    .bio-row { grid-template-columns: 1fr; }
+    .etapas-grid { grid-template-columns: 1fr; }
+    .etapa-card.destaque { grid-column: span 1; }
+    .formato-row { grid-template-columns: repeat(3, 1fr); }
+    .bonus-grid, .combinados-row { grid-template-columns: 1fr; }
+    .main { padding: 20px 16px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo-area">
+      <div class="logo-circle"><span>PS</span></div>
+      <div>
+        <div class="header-title">Construindo meu Caminho</div>
+        <div class="header-sub">Pâmela Santana · Mentoria de Carreira</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-text">
+      <div class="hero-tag">✦ Primeira sessão</div>
+      <h1>Sua jornada<br>começa aqui.</h1>
+      <p>Um acompanhamento completo para estruturar, posicionar e direcionar sua carreira com estratégia. Atendimento individual e personalizado.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-pill">
+        <div class="stat-num">350+</div>
+        <div class="stat-label">Profissionais atendidos</div>
+      </div>
+      <div class="stat-pill" style="min-width:165px">
+        <div class="stat-label" style="margin-bottom:10px">Mentorados aprovados em</div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;justify-content:center">
+          <span style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.18);border-radius:6px;padding:3px 9px;font-size:11px;color:rgba(255,255,255,0.85);font-weight:500">Vale</span>
+          <span style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.18);border-radius:6px;padding:3px 9px;font-size:11px;color:rgba(255,255,255,0.85);font-weight:500">Santander</span>
+          <span style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.18);border-radius:6px;padding:3px 9px;font-size:11px;color:rgba(255,255,255,0.85);font-weight:500">Wilson Sons</span>
+          <span style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.18);border-radius:6px;padding:3px 9px;font-size:11px;color:rgba(255,255,255,0.85);font-weight:500">SAAM Towage</span>
+          <span style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.18);border-radius:6px;padding:3px 9px;font-size:11px;color:rgba(255,255,255,0.85);font-weight:500">Rede D'Or</span>
+          <span style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.18);border-radius:6px;padding:3px 9px;font-size:11px;color:rgba(255,255,255,0.85);font-weight:500">Metrô Rio</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BIO -->
+  <div class="card">
+    <div class="card-title">Quem é sua mentora</div>
+    <div class="bio-row">
+      <div class="bio-item"><div class="bio-dot"></div>Profissional de RH, formada em Gestão de Recursos Humanos</div>
+      <div class="bio-item"><div class="bio-dot"></div>Mentora de Carreira e Headhunter</div>
+      <div class="bio-item"><div class="bio-dot"></div>Pós-Graduada em Gestão de Carreira com certificação em Análise Comportamental</div>
+      <div class="bio-item"><div class="bio-dot"></div>Certificada em Orientação Profissional e de Carreira pela PUCRio</div>
+      <div class="bio-item"><div class="bio-dot"></div>Mais de 5 anos atuando como Mentora e Orientadora de Carreira</div>
+      <div class="bio-item"><div class="bio-dot"></div>Mais de 350 profissionais atendidos diretamente</div>
+    </div>
+    <div class="bio-missao">
+      "Minha missão é ajudar profissionais a encontrar o seu novo e melhor caminho."
+    </div>
+  </div>
+
+  <!-- ETAPAS -->
+  <div class="card">
+    <div class="card-title"><span class="card-title-icon">🗺️</span> Como funciona a mentoria</div>
+    <div class="etapas-grid">
+      <div class="etapa-card">
+        <div class="etapa-num">1</div>
+        <div class="etapa-body">
+          <h3>Diagnóstico de Carreira</h3>
+          <p>Sessão 1:1 com avaliação comportamental. Mapeamento de objetivos, cenário profissional e definição de metas claras.</p>
+        </div>
+      </div>
+      <div class="etapa-card">
+        <div class="etapa-num">2</div>
+        <div class="etapa-body">
+          <h3>Currículo Estratégico</h3>
+          <p>Revisão completa e construção de um currículo otimizado e alinhado ao seu objetivo. Ajustes estratégicos e modelo validado.</p>
+        </div>
+      </div>
+      <div class="etapa-card">
+        <div class="etapa-num">3</div>
+        <div class="etapa-body">
+          <h3>Marca Pessoal no LinkedIn</h3>
+          <p>Otimização do perfil para atrair oportunidades. Direcionamento de posicionamento e estratégia de conteúdo.</p>
+        </div>
+      </div>
+      <div class="etapa-card">
+        <div class="etapa-num">4</div>
+        <div class="etapa-body">
+          <h3>Estratégia para Processos Seletivos e Preparação para Entrevistas</h3>
+          <p>Preenchimento estratégico nas plataformas de recrutamento e preparação prática para entrevistas com mais confiança.</p>
+        </div>
+      </div>
+      <div class="etapa-card">
+        <div class="etapa-num">5</div>
+        <div class="etapa-body">
+          <h3>Plano de Ação</h3>
+          <p>Definição de plano prático e personalizado com os próximos passos concretos para a sua carreira.</p>
+        </div>
+      </div>
+      <div class="etapa-card destaque">
+        <div class="etapa-num">6</div>
+        <div class="etapa-body">
+          <h3>Acompanhamento, Orientações e Ajustes</h3>
+          <p>Sessão dedicada a revisar o progresso, responder dúvidas que surgiram no caminho e fazer os ajustes necessários para que você avance com segurança.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMATO -->
+  <div class="card">
+    <div class="card-title"><span class="card-title-icon">📋</span> Formato da mentoria</div>
+    <div class="formato-row">
+      <div class="formato-item">
+        <div class="f-emoji">🎯</div>
+        <div class="f-label">Sessões</div>
+        <div class="f-val">6 individuais</div>
+      </div>
+      <div class="formato-item">
+        <div class="f-emoji">⏱️</div>
+        <div class="f-label">Duração</div>
+        <div class="f-val">1h cada</div>
+      </div>
+      <div class="formato-item">
+        <div class="f-emoji">💻</div>
+        <div class="f-label">Plataforma</div>
+        <div class="f-val">Zoom / Meet</div>
+      </div>
+      <div class="formato-item">
+        <div class="f-emoji">💬</div>
+        <div class="f-label">Suporte</div>
+        <div class="f-val">WhatsApp</div>
+      </div>
+      <div class="formato-item">
+        <div class="f-emoji">📅</div>
+        <div class="f-label">Período</div>
+        <div class="f-val">60 dias</div>
+      </div>
+      <div class="formato-item">
+        <div class="f-emoji">🔄</div>
+        <div class="f-label">Agenda</div>
+        <div class="f-val">Flexível</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BÔNUS -->
+  <div class="card">
+    <div class="card-title"><span class="card-title-icon">🎁</span> Você também recebe</div>
+    <div class="bonus-grid">
+      <div class="bonus-item"><div class="bonus-check">✓</div> Análise completa do currículo e LinkedIn</div>
+      <div class="bonus-item"><div class="bonus-check">✓</div> Currículo otimizado e personalizado</div>
+      <div class="bonus-item"><div class="bonus-check">✓</div> LinkedIn otimizado e construção da sua marca pessoal</div>
+      <div class="bonus-item"><div class="bonus-check">✓</div> Modelo de currículo validado</div>
+      <div class="bonus-item"><div class="bonus-check">✓</div> Mapa do seu emprego ideal</div>
+      <div class="bonus-item"><div class="bonus-check">✓</div> Checklist de LinkedIn</div>
+      <div class="bonus-item"><div class="bonus-check">✓</div> Ebook de estratégias de postagens no LinkedIn</div>
+      <div class="bonus-item"><div class="bonus-check">✓</div> Ebook de preparação para entrevistas</div>
+      <div class="bonus-item"><div class="bonus-check">✓</div> Plano de Desenvolvimento Individual (PDI)</div>
+      <div class="bonus-item"><div class="bonus-check">✓</div> Plano de ação estruturado</div>
+    </div>
+  </div>
+
+  <!-- COMBINADOS -->
+  <div class="card">
+    <div class="card-title"><span class="card-title-icon">🤝</span> Nossos combinados</div>
+    <div class="combinados-row">
+      <div class="combinado-item">
+        <div class="combinado-icon">✦</div>
+        <div>
+          <strong>Comprometimento</strong>
+          <span>Apareça preparado(a) nas sessões e realize as tarefas entre os encontros.</span>
+        </div>
+      </div>
+      <div class="combinado-item">
+        <div class="combinado-icon">✦</div>
+        <div>
+          <strong>Honestidade</strong>
+          <span>Compartilhe o que está vivenciando de verdade — quanto mais real, melhor o suporte.</span>
+        </div>
+      </div>
+      <div class="combinado-item">
+        <div class="combinado-icon">✦</div>
+        <div>
+          <strong>Foco no processo</strong>
+          <span>Resultados levam tempo; confie no método e avance um passo por vez.</span>
+        </div>
+      </div>
+      <div class="combinado-item">
+        <div class="combinado-icon">✦</div>
+        <div>
+          <strong>Confidencialidade</strong>
+          <span>Tudo o que for compartilhado nas sessões fica entre nós.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer-bar">
+  <p>Mentoria Construindo meu Caminho · Pâmela Santana · Material confidencial</p>
+</footer>
+
+</body>
+</html>
